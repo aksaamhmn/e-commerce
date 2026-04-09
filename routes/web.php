@@ -4,11 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
 use App\Http\Middleware\IsAdmin;
+use App\Http\Controllers\FrontController;
+use App\Http\Controllers\CartController;
 
-// Halaman utama sementara
-Route::get('/', function () {
-    return view('welcome');
-});
+// Halaman utama
+Route::get('/', [FrontController::class, 'index'])->name('home');
 
 // --- RUTE AUTENTIKASI ---
 Route::middleware('guest')->group(function () {
@@ -27,3 +27,8 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', IsAdmin::class])->prefix('admin')->group(function () {
     Route::resource('products', ProductController::class);
 });
+
+// --- RUTE KERANJANG ---
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
+Route::delete('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
