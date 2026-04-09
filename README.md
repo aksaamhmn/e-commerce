@@ -1,59 +1,66 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# E-Commerce Sederhana (UTS Sistem Informasi Web)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi E-Commerce berbasis **Laravel 11** yang dibangun untuk memenuhi Tugas Ujian Tengah Semester (UTS) mata kuliah Sistem Informasi Web. Aplikasi ini memisahkan hak akses antara pengguna biasa (User) dan pengelola (Admin), serta dilengkapi dengan fitur keranjang belanja berbasis _session_.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Gambaran Umum (Project Overview)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Proyek ini mengimplementasikan konsep _Model-View-Controller_ (MVC) secara penuh dengan sistem autentikasi bawaan yang dimodifikasi. Aplikasi ini memungkinkan Admin untuk mengelola data produk beserta kategorinya melalui relasi _Many-to-Many_, sementara User dapat melihat katalog produk dan menyimpannya ke dalam keranjang belanja tanpa perlu login terlebih dahulu (menggunakan manajemen memori _Session_).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Desain antarmuka dibangun menggunakan **Bootstrap 5** dengan sistem _templating_ Blade (Master Layout).
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Fitur Utama (Features)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Autentikasi & Otorisasi
 
-## Laravel Sponsors
+- **Register & Login:** Autentikasi manual dengan enkripsi _password_.
+- **Role-Based Redirect:** Pemisahan halaman setelah login (Admin ke Dashboard, User ke Landing Page).
+- **Middleware Protection:** Rute manajemen produk dilindungi ketat oleh _custom middleware_ `IsAdmin`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Fitur Admin (Dashboard)
 
-### Premium Partners
+- **CRUD Produk:** Create, Read, Update, Delete data produk.
+- **Manajemen Kategori:** Setiap produk dapat ditandai dengan lebih dari satu kategori (_Multiple Select_).
+- **Sync & Attach:** Pembaruan relasi tabel pivot otomatis saat produk diedit.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 3. Fitur User (Landing Page)
 
-## Contributing
+- **Katalog Produk:** Menampilkan daftar seluruh produk yang tersedia beserta harganya.
+- **Label Kategori:** Menampilkan _badge_ kategori untuk masing-masing produk.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Keranjang Belanja (Cart)
 
-## Code of Conduct
+- **Session-Based Cart:** Keranjang belanja disimpan di dalam _Session_ (tanpa membebani _database_).
+- **Dynamic Quantity:** Menambahkan produk yang sama akan menambah kuantitasnya, bukan membuat baris baru.
+- **Kalkulasi Total:** Perhitungan subtotal per produk dan total akhir pembayaran.
+- **Hapus Item:** Kemampuan untuk mengeluarkan produk dari dalam keranjang.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Struktur Direktori Penting (Directory Structure)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Fokus pengerjaan proyek ini berada pada beberapa direktori utama berikut:
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```text
+e-commerce
+ ┣ app
+ ┃ ┣ Http
+ ┃ ┃ ┣ Controllers   # Logika bisnis (AuthController, ProductController, FrontController, CartController)
+ ┃ ┃ ┗ Middleware    # Satpam aplikasi (IsAdmin.php)
+ ┃ ┗ Models          # ORM & Relasi Antar Tabel (User, Product, Category)
+ ┣ database
+ ┃ ┣ migrations      # Skema tabel (users, products, categories, category_product)
+ ┃ ┗ seeders         # Data awal (Akun Admin, User biasa, dan daftar Kategori)
+ ┣ resources
+ ┃ ┗ views
+ ┃   ┣ admin         # Tampilan halaman CRUD khusus Admin
+ ┃   ┣ auth          # Tampilan halaman Login & Register
+ ┃   ┣ cart          # Tampilan isi keranjang belanja
+ ┃   ┣ layouts       # Master Layout Bootstrap (app.blade.php)
+ ┃   ┗ welcome.blade.php # Halaman utama (Katalog Produk)
+ ┗ routes
+   ┗ web.php         # Pendaftaran seluruh rute aplikasi
+```
